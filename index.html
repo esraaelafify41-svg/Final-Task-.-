@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>التخزين السحابي وGoogle Drive</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:Tahoma,Arial,sans-serif;
+    background:#f1f5f9;
+    color:#253247;
+    line-height:2;
+    transition:0.4s;
+}
+
+header{
+    background:linear-gradient(135deg,#10263f,#28669c,#56a9d2);
+    color:white;
+    padding:40px 20px;
+    text-align:center;
+}
+
+header h1{
+    font-size:32px;
+}
+
+.student{
+    background:#e2f2ff;
+    color:#16436b;
+    padding:20px;
+    border-radius:16px;
+    max-width:850px;
+    margin:25px auto;
+}
+
+nav{
+    background:#10263f;
+    padding:12px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:8px;
+    display:inline-block;
+}
+
+nav a:hover{
+    color:#69d5ff;
+}
+
+.container{
+    max-width:1050px;
+    margin:auto;
+    padding:20px;
+}
+
+section{
+    background:white;
+    padding:25px;
+    margin:25px 0;
+    border-radius:18px;
+    box-shadow:0 5px 18px rgba(30,60,90,0.10);
+}
+
+h2{
+    color:#246b9e;
+    border-right:5px solid #55acd5;
+    padding-right:12px;
+}
+
+h3{
+    color:#23628e;
+}
+
+.photo{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:16px;
+    margin:15px 0;
+}
+
+.card{
+    background:#edf7ff;
+    border-right:4px solid #328dc0;
+    padding:16px;
+    border-radius:12px;
+    margin:15px 0;
+}
+
+button{
+    background:#246b9e;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    margin:8px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#10263f;
+    transform:translateY(-2px);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:20px 0;
+}
+
+th,td{
+    border:1px solid #c9ddeb;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#246b9e;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#eef7ff;
+}
+
+#extra{
+    display:none;
+    background:#e3f3ff;
+    padding:18px;
+    border-radius:12px;
+    margin-top:15px;
+}
+
+#message{
+    font-size:18px;
+    font-weight:bold;
+    color:#d5f3ff;
+    margin:15px;
+}
+
+footer{
+    background:#10263f;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:30px;
+}
+
+.cover{
+    border:2px solid #9ed5f0;
+    padding:25px;
+    border-radius:20px;
+}
+
+ul li{
+    margin-bottom:8px;
+}
+
+@media(max-width:600px){
+    header h1{
+        font-size:25px;
+    }
+
+    section{
+        padding:16px;
+    }
+
+    .photo{
+        height:220px;
+    }
+
+    nav a{
+        font-size:12px;
+        margin:4px;
+    }
+
+    table{
+        font-size:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="cover">
+
+<h1>التخزين السحابي</h1>
+
+<h2 style="color:white;border:none">
+إزاي Google Drive بيخزّن الملفات وبيسمح بمشاركتها؟
+</h2>
+
+<p>بحث عن التكنولوجيا والخدمات الإلكترونية</p>
+
+</div>
+
+<div class="student">
+
+<h3>بيانات الطالب</h3>
+
+<p><strong>الاسم:</strong> إهداء العبد العاطي الطرفاوي</p>
+
+<p><strong>الرقم الجامعي:</strong> 2501197</p>
+
+<p><strong>عنوان البحث:</strong> التخزين السحابي وGoogle Drive</p>
+
+</div>
+
+<button onclick="welcome()">رسالة ترحيب 💙</button>
+
+<button onclick="changeBackground()">تغيير لون الخلفية 🎨</button>
+
+<p id="message"></p>
+
+</header>
+
+<nav>
+<a href="#intro">المقدمة</a>
+<a href="#cloud">التخزين السحابي</a>
+<a href="#drive">Google Drive</a>
+<a href="#how">طريقة العمل</a>
+<a href="#sharing">المشاركة</a>
+<a href="#security">الأمان</a>
+<a href="#advantages">المميزات</a>
+<a href="#conclusion">الخاتمة</a>
+</nav>
+
+<div class="container">
+
+<section id="intro">
+
+<h2>المقدمة</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"
+alt="عالم التكنولوجيا والاتصالات">
+
+<p>
+أصبحت التكنولوجيا جزءًا أساسيًا من حياتنا اليومية،
+وساهم التطور في الإنترنت في ظهور العديد من الخدمات
+التي جعلت التعامل مع المعلومات والملفات أكثر سهولة.
+</p>
+
+<p>
+ومن أهم هذه الخدمات التخزين السحابي،
+الذي يسمح للمستخدمين بحفظ ملفاتهم عبر الإنترنت
+والوصول إليها من أماكن مختلفة دون الحاجة
+إلى حمل أجهزة التخزين التقليدية.
+</p>
+
+<p>
+ويعد Google Drive من أشهر الخدمات المستخدمة
+في مجال التخزين السحابي،
+حيث يوفر إمكانية حفظ الملفات وتنظيمها
+ومشاركتها مع الآخرين بسهولة.
+</p>
+
+</section>
+
+<section id="cloud">
+
+<h2>ما هو التخزين السحابي؟</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80"
+alt="مركز بيانات وحفظ المعلومات">
+
+<p>
+التخزين السحابي هو تقنية تسمح بحفظ البيانات والملفات
+على خوادم متصلة بالإنترنت بدلًا من تخزينها
+على الجهاز الشخصي فقط.
+</p>
+
+<p>
+يمكن للمستخدم الوصول إلى ملفاته في أي وقت
+ومن أي مكان باستخدام الهاتف أو الكمبيوتر
+أو الجهاز اللوحي، بشرط توفر اتصال بالإنترنت.
+</p>
+
+<div class="card">
+<strong>مثال:</strong>
+يمكن حفظ الصور والملفات الدراسية على الإنترنت،
+ثم فتحها من الهاتف أو الكمبيوتر دون الحاجة
+إلى نقلها باستخدام فلاشة.
+</div>
+
+</section>
+
+<section id="drive">
+
+<h2>ما هو Google Drive؟</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1580927752452-89d86da3fa0a?auto=format&fit=crop&w=1200&q=80"
+alt="أجهزة الكمبيوتر والتكنولوجيا">
+
+<p>
+Google Drive هو أحد أشهر خدمات التخزين السحابي
+التي تقدمها شركة Google.
+يتيح للمستخدمين تخزين الملفات والمستندات والصور
+ومقاطع الفيديو، وتنظيمها داخل مجلدات.
+</p>
+
+<p>
+كما يسمح باستخدام العديد من الخدمات المرتبطة به،
+مثل Google Docs وGoogle Sheets وGoogle Slides،
+وهي أدوات تساعد على كتابة المستندات
+وإنشاء الجداول والعروض التقديمية.
+</p>
+
+<div class="card">
+يستطيع المستخدم الوصول إلى Google Drive
+من خلال المتصفح أو التطبيق على الهاتف،
+وتسجيل الدخول باستخدام حساب Google.
+</div>
+
+</section>
+
+<section id="how">
+
+<h2>كيف يعمل التخزين السحابي؟</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
+alt="أجهزة وتقنيات رقمية">
+
+<p>
+عند رفع ملف إلى Google Drive،
+يتم إرسال الملف عبر الإنترنت
+إلى خوادم مخصصة لتخزين البيانات.
+</p>
+
+<p>
+تقوم هذه الخوادم بحفظ البيانات وإدارتها،
+وتتيح للمستخدم الوصول إلى الملفات
+عند تسجيل الدخول إلى حسابه.
+</p>
+
+<h3>خطوات حفظ الملفات:</h3>
+
+<ul>
+<li>فتح Google Drive.</li>
+<li>تسجيل الدخول باستخدام حساب Google.</li>
+<li>اختيار رفع ملف أو إنشاء مجلد.</li>
+<li>تحديد الملف المراد حفظه.</li>
+<li>انتظار اكتمال عملية الرفع.</li>
+<li>الوصول إلى الملف في أي وقت لاحق.</li>
+</ul>
+
+</section>
+
+<section id="sharing">
+
+<h2>مشاركة الملفات باستخدام Google Drive</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80"
+alt="التعاون ومشاركة المعلومات">
+
+<p>
+من أهم مميزات Google Drive إمكانية مشاركة الملفات
+مع الآخرين بسهولة.
+يمكن إرسال رابط الملف إلى شخص آخر،
+أو تحديد الأشخاص الذين يمكنهم الوصول إليه.
+</p>
+
+<h3>أنواع صلاحيات المشاركة:</h3>
+
+<table>
+
+<tr>
+<th>نوع الصلاحية</th>
+<th>وظيفتها</th>
+</tr>
+
+<tr>
+<td>مشاهد</td>
+<td>يمكنه مشاهدة الملف فقط.</td>
+</tr>
+
+<tr>
+<td>معلّق</td>
+<td>يمكنه إضافة تعليقات على الملف.</td>
+</tr>
+
+<tr>
+<td>محرر</td>
+<td>يمكنه تعديل الملف وإضافة محتوى.</td>
+</tr>
+
+</table>
+
+<p>
+تساعد هذه الميزة الطلاب والموظفين
+على التعاون في إنجاز الأعمال والمشروعات
+دون الحاجة إلى إرسال نسخ متعددة من الملفات.
+</p>
+
+</section>
+
+<section id="security">
+
+<h2>الأمان وحماية الملفات</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80"
+alt="الأمن الرقمي وحماية البيانات">
+
+<p>
+يعد الحفاظ على أمن المعلومات من الأمور المهمة
+عند استخدام خدمات التخزين السحابي.
+يجب على المستخدم الاهتمام بحماية حسابه
+وعدم مشاركة بيانات الدخول مع الآخرين.
+</p>
+
+<ul>
+<li>استخدام كلمة مرور قوية.</li>
+<li>تفعيل التحقق بخطوتين.</li>
+<li>عدم فتح روابط مجهولة.</li>
+<li>مراجعة الأشخاص الذين لديهم صلاحية الوصول للملفات.</li>
+<li>عدم مشاركة الملفات الخاصة مع أشخاص غير موثوق بهم.</li>
+</ul>
+
+<div class="card">
+حماية الحساب تساعد في الحفاظ على الملفات
+والبيانات الشخصية من الوصول غير المصرح به.
+</div>
+
+</section>
+
+<section id="advantages">
+
+<h2>مميزات التخزين السحابي</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
+alt="العمل باستخدام الكمبيوتر">
+
+<div class="card">
+<strong>1- سهولة الوصول:</strong>
+الوصول إلى الملفات من أجهزة مختلفة.
+</div>
+
+<div class="card">
+<strong>2- توفير مساحة:</strong>
+تقليل الحاجة إلى مساحة تخزين كبيرة على الجهاز.
+</div>
+
+<div class="card">
+<strong>3- مشاركة الملفات:</strong>
+إرسال الملفات والتعاون مع الآخرين.
+</div>
+
+<div class="card">
+<strong>4- تنظيم البيانات:</strong>
+إمكانية إنشاء مجلدات وترتيب الملفات.
+</div>
+
+<div class="card">
+<strong>5- توفير الوقت:</strong>
+الوصول إلى الملفات بسرعة دون الحاجة إلى نقلها.
+</div>
+
+<button onclick="showMore()">عرض معلومات إضافية</button>
+
+<div id="extra">
+
+<h3>معلومات إضافية</h3>
+
+<p>
+يساعد التخزين السحابي في التعليم والعمل،
+حيث يستطيع الطلاب حفظ أبحاثهم،
+ويمكن للمعلمين مشاركة الملفات التعليمية،
+كما يمكن للشركات التعاون بين الموظفين
+وتبادل المستندات بسهولة.
+</p>
+
+<p>
+وأصبح التخزين السحابي من الأدوات المهمة
+في التحول الرقمي وتطوير الخدمات الإلكترونية.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>أهمية Google Drive في التعليم</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80"
+alt="التعليم واستخدام التكنولوجيا">
+
+<p>
+يساعد Google Drive الطلاب في حفظ الأبحاث
+والواجبات الدراسية والمشروعات.
+كما يسمح لهم بمشاركة الملفات
+مع زملائهم ومعلميهم.
+</p>
+
+<p>
+ويمكن استخدام Google Docs لكتابة الأبحاث،
+وGoogle Slides لإنشاء العروض التقديمية،
+وGoogle Sheets لتنظيم البيانات والجداول.
+</p>
+
+</section>
+
+<section id="conclusion">
+
+<h2>الخاتمة</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80"
+alt="التكنولوجيا والعمل الجماعي">
+
+<p>
+في النهاية، أصبح التخزين السحابي من التقنيات
+المهمة في العصر الحديث،
+حيث ساعد على حفظ المعلومات
+والوصول إليها بسهولة من أي مكان.
+</p>
+
+<p>
+ويعد Google Drive مثالًا واضحًا
+على أهمية الخدمات الإلكترونية،
+لأنه يوفر أدوات مفيدة في التعليم والعمل
+ومشاركة الملفات وتنظيمها.
+</p>
+
+<p>
+ومع استمرار التطور التكنولوجي،
+من المتوقع أن تزداد أهمية التخزين السحابي
+في المستقبل.
+</p>
+
+</section>
+
+<section>
+
+<h2>المراجع</h2>
+
+<ul>
+<li>الموقع الرسمي لخدمة Google Drive.</li>
+<li>موقع Google Workspace.</li>
+<li>مصادر تعليمية عن التخزين السحابي.</li>
+<li>مقالات عن التكنولوجيا والتحول الرقمي.</li>
+</ul>
+
+<a href="https://www.google.com/drive/"
+target="_blank">
+زيارة الموقع الرسمي لـ Google Drive
+</a>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>تم إعداد البحث باستخدام HTML وCSS وJavaScript</p>
+
+<p>Final Task 💙</p>
+
+<p>شكراً لحسن القراءة</p>
+
+</footer>
+
+<script>
+
+function welcome(){
+    document.getElementById("message").innerHTML =
+    "أهلاً وسهلاً بك في بحث التخزين السحابي 💙 نتمنى لك قراءة ممتعة!";
+}
+
+function changeBackground(){
+
+    if(document.body.style.backgroundColor === "rgb(224, 242, 254)"){
+
+        document.body.style.backgroundColor = "#f1f5f9";
+
+    }else{
+
+        document.body.style.backgroundColor = "#e0f2fe";
+
+    }
+
+}
+
+function showMore(){
+
+    let box = document.getElementById("extra");
+
+    if(box.style.display === "block"){
+
+        box.style.display = "none";
+
+    }else{
+
+        box.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
